@@ -12,6 +12,7 @@
 #define THREAD_ID_IDLE 1
 #define THREAD_ID_RESET 21
 
+#define POOL_START   0x80104BB0
 #define POOL_END_4MB 0x80400000
 #define POOL_END_6MB 0x80600000
 
@@ -842,8 +843,6 @@ extern u8 D_86C00000;
 extern u8 D_87A00000;
 extern u8 D_87000000[];
 
-extern u8 D_800AF770[];
-
 typedef struct unk_D_800A7440 {
 	/* 0x00 */ s16 x1;
 	/* 0x02 */ s16 y1;
@@ -887,7 +886,6 @@ typedef struct unk_D_800AC870 {
     /* 0x52 */ u8 unk_52;
     /* 0x53 */ u8 unk_53;
 } unk_D_800AC870; // size = 0x54
-extern unk_D_800AC870* D_800AC870;
 
 extern Gfx D_8006F498[];
 
@@ -922,7 +920,6 @@ extern u32 D_1003E78[];
 extern u32 D_304F120[];
 
 extern s32 D_800FC820;
-extern u8* D_800FF9C0;
 
 extern OSViMode D_800795C0;
 extern u8 D_ADC80[];

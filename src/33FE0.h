@@ -3,21 +3,32 @@
 
 #include "global.h"
 
+typedef struct Vec3fCounter {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ s16 count;
+} Vec3fCounter; // size = 0x10
+
 typedef struct PosBlend {
     /* 0x00 */ Vec3f base;
     /* 0x0C */ Vec3f offset;
-} PosBlend; // size = 0x18
+    /* 0x18 */ Color_RGBf color;
+    /* 0x24 */ s16 texS;
+    /* 0x26 */ s16 texT;
+    /* 0x28 */ u8 alpha;
+    /* 0x29 */ u8 pad8D;
+    /* 0x2A */ u16 disabled;
+    /* 0x2C */ u16 drawGroup;
+    /* 0x2E */ s16 nextIndex;
+} PosBlend; // size = 0x30
 
-typedef struct Vec3sPad {
-    /* 0x0 */ Vec3s vec;
-    /* 0x6 */ char pad06[0x9];
-} Vec3sPad; // size = 0x10
-
-typedef struct Vec3fCounter {
-    /* 0x00 */ Vec3f vec;
-    /* 0x0C */ s16 count;
-    /* 0x0E */ s16 pad;
-} Vec3fCounter; // size = 0x10
+typedef struct ModelBlendWeight {
+    /* 0x00 */ f32 w0;
+    /* 0x04 */ f32 w1;
+    /* 0x08 */ f32 w2;
+    /* 0x0C */ f32 dist;
+} ModelBlendWeight; // size = 0x10
 
 typedef struct ModelTransformCmd {
     /* 0x00 */ s16 targetIndex;
@@ -25,36 +36,16 @@ typedef struct ModelTransformCmd {
     /* 0x04 */ s16 enableFrom;
     /* 0x06 */ s16 enableTo;
     /* 0x08 */ f32 blendWeight;
-} ModelTransformCmd; // size = 0x0C
-
-typedef struct TransformWeights {
-    /* 0x00 */ u16 flags;
-    /* 0x02 */ u16 owner;
-    /* 0x04 */ f32 w0;
-    /* 0x08 */ f32 w1;
-    /* 0x0C */ f32 w2;
-} TransformWeights;     // size = 0x10
+    /* 0x0C */ ModelBlendWeight weights[5];
+} ModelTransformCmd; // size = 0x5C
 
 typedef struct ModelVertex {
     /* 0x00 */ s16 jointIndex;      // bone / transform index
     /* 0x02 */ s16 parentIndex;     // parent bone index
     /* 0x04 */ s16 childIndex;      // child / next transform
-    /* 0x06 */ u16  pad06;
+    /* 0x06 */ u16 pad06;
     /* 0x08 */ ModelTransformCmd cmd;
-    /* 0x14 */ u8   pad14[0xC];
-    /* 0x20 */ f32 unk_20;
-    /* 0x24 */ u8  pad24[0x40];
-    /* 0x64 */ PosBlend position;   // base + animated offset
-    /* 0x7C */ f32 colorR;          // vertex color (float)
-    /* 0x80 */ f32 colorG;
-    /* 0x84 */ f32 colorB;
-    /* 0x88 */ s16 texS;            // texture coordinate S
-    /* 0x8A */ s16 texT;            // texture coordinate T
-    /* 0x8C */ u8  alpha;           // vertex alpha
-    /* 0x8D */ u8  pad8D;
-    /* 0x8E */ u16 disabled;      // enable / visibility / animation flags
-    /* 0x90 */ s16 drawGroup;       // render group / material group
-    /* 0x92 */ s16 nextIndex;       // linked-list / chain index
+    /* 0x64 */ PosBlend position;
 } ModelVertex;                      // size = 0x94
 
 typedef struct StadiumTransform {
@@ -97,13 +88,17 @@ typedef struct StadiumModel {
     /* 0x02 */  s16 unk_02;
     /* 0x04 */  StadiumTransform transforms[5];
     /* 0x130 */ u32 modelSegment;
-    /* 0x134 */ s8 pad134[0x24];
+    /* 0x134 */ s8 pad134[0x4];
+    /* 0x138 */ u32 unkSegment;
+    /* 0x13C */ s8 pad13C[0x1C];
     /* 0x158 */ Vec3f position;
     /* 0x164 */ s8 pad164[0xC];
     /* 0x170 */ ModelVertex mvtx;
 } StadiumModel; // size = 0x204
 
+void func_80033D1C(StadiumModel* model, MtxF* mtx);
 void func_800350E4(ModelSegment*, MtxF*, ModelVertex*);
+void func_800357F4(StadiumModel* model);
 void func_800359FC(ModelSegment*, ModelVertex*, StadiumModel*, f32);
 void func_80035FA8(ModelSegment*, ModelVertex*);
 
